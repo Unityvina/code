@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Code Block Đẹp - Gradient Hòa</title>
+  <style>
+    /* Reset cơ bản */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298, #0f2027);
+      background-attachment: fixed;
+      color: #e0f7fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.2rem;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .code-block {
+      position: relative;
+      background: #0d1117;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      border: 1px solid #30363d;
+      overflow-x: auto;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .code-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(45deg, rgba(88, 166, 255, 0.1), rgba(0, 198, 255, 0.05));
+      border-radius: 12px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+
+    .lang {
+      background: #21262d;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #58a6ff;
+    }
+
+    .copy-btn {
+      background: #21262d;
+      border: none;
+      color: #58a6ff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #30363d;
+      transform: scale(1.05);
+    }
+
+    pre {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      white-space: pre;
+      color: #c9d1d9;
+    }
+
+    code {
+      display: block;
+    }
+
+    /* Syntax highlight giả lập */
+    .keyword { color: #ff7b72; font-weight: bold; }
+    .string { color: #a5d6ff; }
+    .function { color: #d2a8ff; }
+    .comment { color: #8b949e; font-style: italic; }
+    .number { color: #f0b37e; }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #a0d8ef;
+    }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/firacode@6.2.0/distr/fira_code.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <h1>Code Block Đẹp Mắt</h1>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="lang">JavaScript</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code>
+<span class="comment">// Ví dụ hàm tính giai thừa với đệ quy</span>
+<span class="keyword">function</span> <span class="function">factorial</span>(n) {
+  <span class="keyword">if</span> (n === <span class="number">0</span> || n === <span class="number">1</span>) {
+    <span class="keyword">return</span> <span class="number">1</span>;
+  }
+  <span class="keyword">return</span> n * <span class="function">factorial</span>(n - <span class="number">1</span>);
+}
+
+<span class="comment">// Sử dụng</span>
+<span class="keyword">const</span> result = <span class="function">factorial</span>(<span class="number">5</span>);
+console.<span class="function">log</span>(<span class="string">`5! = <span>${result}</span>`</span>); <span class="comment">// Output: 5! = 120</span>
+      </code></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="lang">CSS</span>
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      </div>
+      <pre><code>
+<span class="comment">/* Gradient hòa đẹp cho body */</span>
+<span class="keyword">body</span> {
+  <span class="keyword">background</span>: linear-gradient(<span class="number">135deg</span>, #1e3c72, #2a5298, #0f2027);
+  <span class="keyword">background-attachment</span>: fixed;
+  <span class="keyword">color</span>: #e0f7fa;
+  <span class="keyword">font-family</span>: 'Segoe UI', sans-serif;
+}
+      </code></pre>
+    </div>
+
+    <p class="footer">Code block với hiệu ứng hòa &amp; nút copy. Dùng Fira Code cho font đẹp!</p>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const codeBlock = btn.closest('.code-block').querySelector('code');
+      const text = codeBlock.innerText;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.style.background = '#238636';
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.style.background = '#21262d';
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
